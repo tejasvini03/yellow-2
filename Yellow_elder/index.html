@@ -1,0 +1,373 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Yellow Trumpethush / पिवळी तामण- Complete Guide</title>
+
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Merriweather:wght@400;700&family=Poppins:wght@300;600&display=swap" rel="stylesheet" />
+
+  <!-- Bootstrap CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet" />
+
+  <style>
+    :root {
+      --accent-color: #cddc39; /* yellow-green */
+      --background-color: #f7fff0; /* light yellow-green */
+      --text-color: #333;
+      --heading-color: #689f38; /* dark yellow-green */
+    }
+
+    body {
+      background-color: var(--background-color);
+      color: var(--text-color);
+      font-family: 'Poppins', sans-serif;
+      line-height: 1.7;
+      margin: 0;
+      padding: 0;
+    }
+
+    .slider {
+      width: 90%;
+      max-width: 700px;
+      height: 400px;
+      position: relative;
+      margin: 20px auto;
+      overflow: hidden;
+      border-radius: 10px;
+      background: #aed581; /* yellow-green */
+      box-shadow: 0 0 15px rgba(0, 0, 0, 0.3);
+    }
+
+    .slides {
+      width: 400%;
+      height: 100%;
+      display: flex;
+      transition: transform 0.6s ease;
+    }
+
+    .slide {
+      width: 25%;
+      flex-shrink: 0;
+    }
+
+    .slide img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    input[type="radio"] {
+      display: none;
+    }
+
+    .navigation-manual {
+      position: absolute;
+      width: 100%;
+      bottom: 20px;
+      display: flex;
+      justify-content: center;
+      gap: 10px;
+      z-index: 10;
+    }
+
+    .manual-btn {
+      width: 12px;
+      height: 12px;
+      border: 2px solid #fff;
+      border-radius: 50%;
+      cursor: pointer;
+      transition: background 0.3s ease;
+    }
+
+    .manual-btn:hover {
+      background: #fff;
+    }
+
+    #radio1:checked ~ .slides { transform: translateX(0); }
+    #radio2:checked ~ .slides { transform: translateX(-25%); }
+    #radio3:checked ~ .slides { transform: translateX(-50%); }
+    #radio4:checked ~ .slides { transform: translateX(-75%); }
+
+    #radio1:checked ~ .navigation-manual .manual-btn:nth-child(1),
+    #radio2:checked ~ .navigation-manual .manual-btn:nth-child(2),
+    #radio3:checked ~ .navigation-manual .manual-btn:nth-child(3),
+    #radio4:checked ~ .navigation-manual .manual-btn:nth-child(4) {
+      background: #fff;
+    }
+
+    h1, h2, h3 {
+      font-family: 'Merriweather', serif;
+      color: var(--heading-color);
+      font-weight: 700;
+      margin-bottom: 1rem;
+      letter-spacing: 0.05em;
+    }
+
+    header {
+      background: linear-gradient(to right, #dce775, #f0f8e0, #9ccc65);
+      color: white;
+      padding: 2rem 1rem;
+      text-align: center;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+    }
+
+    header h1 {
+      font-size: 2.8rem;
+      margin-bottom: 0.3rem;
+      text-shadow: 1px 1px 3px rgba(0,0,0,0.3);
+    }
+
+    header p {
+      font-size: 1.2rem;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-shadow: 1px 1px 2px rgba(0,0,0,0.2);
+    }
+
+    main {
+      max-width: 960px;
+      margin: 2rem auto;
+      padding: 0 1rem;
+    }
+
+    section {
+      background: white;
+      border-radius: 12px;
+      box-shadow: 0 6px 12px rgba(205, 220, 57, 0.3);
+      padding: 1.8rem 2rem;
+      margin-bottom: 2.5rem;
+      opacity: 0;
+      transform: translateX(-50px);
+      transition: transform 0.5s ease, opacity 0.6s ease;
+    }
+
+    section.slide-in-left {
+      opacity: 1;
+      transform: translateX(0);
+    }
+
+    h2 {
+      border-bottom: 3px solid var(--accent-color);
+      padding-bottom: 0.3rem;
+      margin-bottom: 1.2rem;
+    }
+
+    ul {
+      list-style-type: disc;
+      margin-left: 1.5rem;
+    }
+
+    p {
+      font-size: 1rem;
+      margin-bottom: 1rem;
+    }
+
+    .gallery {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 1.2rem;
+      margin-top: 1.5rem;
+    }
+
+    .gallery img {
+      width: 300px;
+      height: 300px;
+      object-fit: cover;
+      border-radius: 10px;
+      box-shadow: 0 4px 10px rgba(205, 220, 57, 0.3);
+      transition: transform 0.3s ease;
+      cursor: pointer;
+    }
+
+    .gallery img:hover {
+      transform: scale(1.05);
+      box-shadow: 0 6px 20px rgba(205, 220, 57, 0.5);
+    }
+
+    @media (max-width: 600px) {
+      header h1 {
+        font-size: 2rem;
+      }
+      .slider {
+        height: 250px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <h1>Yellow Trumpethush  | पिवळी तामण </h1>
+    
+    <div class="slider">
+      <input type="radio" name="radio-btn" id="radio1" checked>
+      <input type="radio" name="radio-btn" id="radio2">
+      <input type="radio" name="radio-btn" id="radio3">
+      <input type="radio" name="radio-btn" id="radio4">
+
+      <div class="slides">
+  <div class="slide">
+    <img src="https://th.bing.com/th/id/OIP.fHVGGzGeg1yPjyhl7Uo31QHaH8?rs=1&pid=ImgDetMain" alt="Yellow Elder Bush in Bloom">
+  </div>
+  <div class="slide">
+    <img src="https://www.plantindex.com/wp-content/uploads/2020/07/yellow-elder-bush.jpg" alt="Tecoma Stans Full Tree">
+  </div>
+  <div class="slide">
+    <img src="https://www.healthbenefitstimes.com/9/gallery/yellow-elder/Flowers-of-Yellow-Elder.jpg" alt="Tecoma Leaves Close-Up">
+  </div>
+  <div class="slide">
+    <img src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEjmSgUp8_LicZ14ytyCuwzaYgIIUuOVLcSS-04Y7ISkz8fTQUdOBNJk5Hf3wCaa9nHl_qin32RDQbB2fUdh9R8fJ3tL7a9R-eFu-c5M0Ko1dByPeNqwNUW-954YeYZ4wLI_xdoUHEuzXTahx5ABWoNxGb8xZRy2gzANWPVt1V-29TaIPT_NeJ-azgH1qw/s840/IMG_20220326_175823.jpg" alt="Cluster of Yellow Elder Flowers">
+  </div>
+</div>
+
+      <div class="navigation-manual">
+        <label for="radio1" class="manual-btn"></label>
+        <label for="radio2" class="manual-btn"></label>
+        <label for="radio3" class="manual-btn"></label>
+        <label for="radio4" class="manual-btn"></label>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section>
+      <h2>About Yellow Trumpethush / पिवळी तामण</h2>
+      <dl>
+        <dt>Scientific Name:</dt>
+        <dd><em>Tecoma stans</em></dd>
+        <dt>Family:</dt>
+        <dd>Bignoniaceae</dd>
+        <dt>Height:</dt>
+        <dd>Up to 3–7 meters</dd>
+        <dt>Native Region:</dt>
+        <dd>Americas (Southern US to South America)</dd>
+      </dl>
+    </section>
+
+        <section>
+      <h2>Introduction / परिचय</h2>
+      <p>
+        Yellow Trumpethush (<em>Tecoma stans</em>), also known as Yellow Bells or Yellow Trumpetbush, is a fast-growing flowering shrub or small tree admired for its vibrant yellow, trumpet-shaped flowers. It is drought-tolerant and grows well in tropical and subtropical climates.
+      </p><hr>
+      <p>
+        पिवळी टेकॉमा (<em>Tecoma stans</em>), जी पिवळ्या घंटा किंवा पिवळ्या तुरेवाली झुडूप म्हणूनही ओळखली जाते, ही एक जलद वाढणारी फुलझाड आहे. तिची तेजस्वी पिवळी तुरेवाली फुले लोकांना आकर्षित करतात. ती कोरड्या हवामानातही चांगली वाढते.
+      </p>
+    </section>
+
+    <section>
+      <h2>Botanical Characteristics / वनस्पतीशास्त्रीय वैशिष्ट्ये</h2>
+      <ul>
+        <li>Family: Bignoniaceae</li>
+        <li>Type: Shrub or small tree</li>
+        <li>Leaves: Pinnately compound, bright green</li>
+        <li>Flowers: Bright yellow, trumpet-shaped, in clusters</li>
+        <li>Fruit: Long, slender seed pods</li>
+      </ul><hr>
+      <ul>
+        <li>कुटुंब: बिग्नोनिएसी</li>
+        <li>प्रकार: झुडूप किंवा लहान वृक्ष</li>
+        <li>पाने: संयुक्त (पिन्नेट), चमकदार हिरवी</li>
+        <li>फुले: तेजस्वी पिवळी, तुरेवासारखी, झुंबक्यांमध्ये</li>
+        <li>फळे: लांबट, बारीक शेंगा</li>
+      </ul>
+    </section>
+
+    <section>
+      <h2>Growth and Lifespan / वाढ आणि आयुष्य</h2>
+      <p>
+        Yellow Elder is a perennial plant that grows rapidly with minimal care. It thrives in full sunlight and well-drained soil. Regular pruning helps in maintaining its shape and encourages more flowering.
+      </p><hr>
+      <p>
+        पिवळी टेकॉमा ही बहुवर्षीय झाड आहे जी फारशी काळजी न घेता जलद वाढते. ती पूर्ण सूर्यप्रकाशात आणि चांगल्या निचऱ्याच्या जमिनीत भरभरून वाढते. नियमित छाटणी केल्यास अधिक फुले येतात आणि झाडाचा आकार चांगला राहतो.
+      </p>
+    </section>
+
+    <section>
+      <h2>Leaves / पाने</h2>
+      <ul>
+        <li>Pinnately compound with 5–13 leaflets</li>
+        <li>Bright green, lance-shaped leaflets</li>
+        <li>Arranged oppositely or in whorls</li>
+      </ul><hr>
+      <ul>
+        <li>संयुक्त पाने, ५ ते १३ उपपाने असलेली</li>
+        <li>चमकदार हिरवी, लांबटसर उपपाने</li>
+        <li>विरोधी किंवा मंडलाकार मांडणी</li>
+      </ul>
+    </section>
+
+    <section>
+      <h2>Flowers / फुले</h2>
+      <ul>
+        <li>Bright yellow, trumpet-shaped blooms</li>
+        <li>Attract bees, butterflies, and hummingbirds</li>
+        <li>Bloom year-round in warm climates</li>
+      </ul><hr>
+      <ul>
+        <li>तेजस्वी पिवळी, तुरेवासारखी फुले</li>
+        <li>माश्या, फुलपाखरे, आणि सूर्यपक्षी आकर्षित करतात</li>
+        <li>उष्ण हवामानात वर्षभर फुलतात</li>
+      </ul>
+    </section>
+
+    <section>
+      <h2>Uses and Importance / उपयोग आणि महत्त्व</h2>
+      <p>
+        Yellow Elder is commonly used as an ornamental plant in gardens and parks. Its vibrant flowers add beauty and attract pollinators. In traditional medicine, parts of the plant are used to treat diabetes and digestive issues.
+      </p><hr>
+      <p>
+        पिवळी टेकॉमा ही बागांमध्ये सजावटीसाठी वापरली जाते. तिची तेजस्वी फुले सौंदर्य वाढवतात आणि परागसंचय करणारे कीटक आकर्षित करतात. पारंपरिक औषधांमध्ये, या झाडाच्या भागांचा वापर मधुमेह आणि पाचनविकारांवर केला जातो.
+      </p>
+    </section>
+
+    <section>
+      <h2>Photo Gallery / छायाचित्रे</h2>
+      <div class="gallery">
+        <img src="https://www.south-florida-plant-guide.com/images/yellow-elder-1-500.jpg" alt="Yellow Elder Flowers" loading="lazy" />
+        <img src="https://www.richardlyonsnursery.com/wp-content/uploads/2022/01/Tecoma-stans-Yellow-Elder3-e1643558379345-1024x576.jpg" alt="Tecoma stans Tree" loading="lazy" />
+        <img src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEiiurcj4hQHrJp3muZGZ66NJekT3VfiqikzHIbLVkkwb282U7tx6CqHl2PLzGN3WjnnPhSNqnDcydPJnxrmO13Qc8zsDHiSlNbthSWrbdNKH0C5HIWNt-B3eoaYyAP4kc91dzqLv9hn7uLwgRxjzcO7IUSVTua1lAv0hwTggUiWjfHR2tT932gK_I3_cw/s680/IMG_20220326_175849.jpg" alt="Yellow Elder Close-Up" loading="lazy" />
+        <img src="https://iansphotos.net/wp-content/uploads/2016/12/yellowelder.jpg" alt="Tecoma Leaves" loading="lazy" />
+        <img src="https://th.bing.com/th/id/R.4ea1b14a0474221ff42f8240a4e3b283?rik=StOLhKoQkV1plg&riu=http%3a%2f%2fmgonlinestore.com%2fElder%2fYellow_Elder01.jpg&ehk=PDRsTYG90TU1eEHIaOpbwf3ZwitAnEqOXnjM6xdk%2f2Q%3d&risl=&pid=ImgRaw&r=0" alt="Tecoma Leaves" loading="lazy" />
+        <img src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEgtxuiPpEUlGqRFTqTembpyH2saXHkJfb5kpril7x3v9A8xmtgnrAJaOB2mjU0adJOU-egCdYZRyS3xTtNcHA4GVO_uWXFtl0BlS8r-IftR5mrnUulgKFph9ZT6d868jz79jCS9ptokJi0di6Ek11h6jwoajrNRM92lmEaBv0Ol4wAAzm6RckpctKKeRg/s760/IMG_20220326_175743.jpg" alt="Tecoma Leaves" loading="lazy" />
+      </div>
+    </section>
+  </main>
+
+  <!-- Bootstrap Script -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+
+  <!-- Scroll animation and Auto slider -->
+  <script>
+    const sections = document.querySelectorAll('section');
+
+    function checkSlide() {
+      const triggerBottom = window.innerHeight * 0.85;
+      sections.forEach(section => {
+        const sectionTop = section.getBoundingClientRect().top;
+        if (sectionTop < triggerBottom) {
+          section.classList.add('slide-in-left');
+        }
+      });
+    }
+
+    window.addEventListener('scroll', checkSlide);
+    window.addEventListener('load', checkSlide);
+
+    let currentSlide = 1;
+    const totalSlides = 4;
+    const slideInterval = 3000;
+
+    function autoSlide() {
+      setInterval(() => {
+        currentSlide = (currentSlide % totalSlides) + 1;
+        document.getElementById(`radio${currentSlide}`).checked = true;
+      }, slideInterval);
+    }
+
+    window.addEventListener('load', autoSlide);
+  </script>
+</body>
+</html>
+
